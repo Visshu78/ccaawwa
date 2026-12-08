@@ -252,12 +252,52 @@
       flex: 1;
       display: flex;
       flex-direction: column;
+      position: relative;
+      min-height: 494px;
     }
 
     .slide {
       display: none;
       flex: 1;
       flex-direction: column;
+    }
+
+    /* Pure-CSS Auto-Play Slideshow (3s per slide x 14 slides = 42s) */
+    #slide-auto:checked~.slides .slide {
+      display: flex;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      z-index: 1;
+      pointer-events: none;
+      animation: autoSlideFade 42s infinite;
+    }
+
+    #slide-auto:checked~.slides .slide-1  { animation-delay: 0s; }
+    #slide-auto:checked~.slides .slide-2  { animation-delay: 3s; }
+    #slide-auto:checked~.slides .slide-3  { animation-delay: 6s; }
+    #slide-auto:checked~.slides .slide-4  { animation-delay: 9s; }
+    #slide-auto:checked~.slides .slide-5  { animation-delay: 12s; }
+    #slide-auto:checked~.slides .slide-6  { animation-delay: 15s; }
+    #slide-auto:checked~.slides .slide-7  { animation-delay: 18s; }
+    #slide-auto:checked~.slides .slide-8  { animation-delay: 21s; }
+    #slide-auto:checked~.slides .slide-9  { animation-delay: 24s; }
+    #slide-auto:checked~.slides .slide-10 { animation-delay: 27s; }
+    #slide-auto:checked~.slides .slide-11 { animation-delay: 30s; }
+    #slide-auto:checked~.slides .slide-12 { animation-delay: 33s; }
+    #slide-auto:checked~.slides .slide-13 { animation-delay: 36s; }
+    #slide-auto:checked~.slides .slide-14 { animation-delay: 39s; }
+
+    .hero-slider:hover .slide {
+      animation-play-state: paused;
+    }
+
+    @keyframes autoSlideFade {
+      0%     { opacity: 1; z-index: 5; pointer-events: auto; }
+      6.4%   { opacity: 1; z-index: 5; pointer-events: auto; }
+      7.6%   { opacity: 0; z-index: 1; pointer-events: none; }
+      99%    { opacity: 0; z-index: 1; pointer-events: none; }
+      100%   { opacity: 1; z-index: 5; pointer-events: auto; }
     }
 
     #slide-1:checked~.slides .slide-1,
@@ -275,7 +315,32 @@
     #slide-13:checked~.slides .slide-13,
     #slide-14:checked~.slides .slide-14 {
       display: flex;
+      position: relative;
+      opacity: 1;
+      z-index: 10;
+      pointer-events: auto;
       animation: fadeSlide 0.4s ease;
+    }
+
+    .auto-play-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #91223d;
+      background: #f7e6eb;
+      border: 1px solid #dfb9c4;
+      padding: 2px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      margin-left: 6px;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .auto-play-pill:hover,
+    #slide-auto:checked~.slider-dots .auto-play-pill {
+      background: linear-gradient(135deg, #a82a48 0%, #821d35 100%);
+      color: #fffdf9;
+      border-color: #c79748;
     }
 
     @keyframes fadeSlide {
@@ -1114,6 +1179,10 @@
         letter-spacing: 1.8px;
       }
 
+      .slides {
+        min-height: 414px;
+      }
+
       .slide img {
         height: 360px;
       }
@@ -1216,6 +1285,10 @@
         padding: 5px 6px;
       }
 
+      .slides {
+        min-height: 312px;
+      }
+
       .slide img {
         height: 230px;
       }
@@ -1270,13 +1343,13 @@
   <nav class="navbar" aria-label="Primary Navigation">
     <div class="nav-links">
       <div class="nav-item active"><a href="#">Home</a></div>
-      <div class="nav-item"><a href="https://awwa.org.in/regional-awwa/ccawwa/msg.html">RP's Message</a></div>
-      <div class="nav-item"><a href="https://awwa.org.in/regional-awwa/ccawwa/thrust.html">Key Result Areas</a></div>
-      <div class="nav-item"><a href="https://awwa.org.in/regional-awwa/ccawwa/team.html">Organisation</a></div>
-      <div class="nav-item"><a href="https://awwa.org.in/regional-awwa/ccawwa/Events.html">Events</a></div>
+      <div class="nav-item"><a href="https://awwa.org.in/regional-awwa/ccawwa/msg.html" target="_blank" rel="noopener noreferrer">RP's Message</a></div>
+      <div class="nav-item"><a href="https://awwa.org.in/regional-awwa/ccawwa/thrust.html" target="_blank" rel="noopener noreferrer">Key Result Areas</a></div>
+      <div class="nav-item"><a href="https://awwa.org.in/regional-awwa/ccawwa/team.html" target="_blank" rel="noopener noreferrer">Organisation</a></div>
+      <div class="nav-item"><a href="https://awwa.org.in/regional-awwa/ccawwa/Events.html" target="_blank" rel="noopener noreferrer">Events</a></div>
       <div class="nav-item"><a
           href="https://awwa.org.in/regional-awwa/ccawwa/doc/Regional%20AWWA%20Award%20of%20Excellenec%20and%20Appriciation%202026.pdf"
-          target="_blank">Awards 2026</a></div>
+          target="_blank" rel="noopener noreferrer">Awards 2026</a></div>
     </div>
   </nav>
 
@@ -1303,9 +1376,10 @@
 
     <!-- SPLIT HERO SECTION -->
     <section class="hero-section">
-      <!-- Left: 14-Photo Pure HTML & CSS Showcase (2 Photos per Category from Images/) -->
+      <!-- Left: 14-Photo Pure HTML & CSS Showcase (Auto-Plays Every 3s + Manual Controls) -->
       <div class="hero-slider" aria-label="CC AWWA Photo Showcase">
-        <input type="radio" name="hero-slide" id="slide-1" checked>
+        <input type="radio" name="hero-slide" id="slide-auto" checked>
+        <input type="radio" name="hero-slide" id="slide-1">
         <input type="radio" name="hero-slide" id="slide-2">
         <input type="radio" name="hero-slide" id="slide-3">
         <input type="radio" name="hero-slide" id="slide-4">
@@ -1505,6 +1579,7 @@
           <label for="slide-12" class="slider-dot" title="Slide 12"></label>
           <label for="slide-13" class="slider-dot" title="Slide 13"></label>
           <label for="slide-14" class="slider-dot" title="Slide 14"></label>
+          <label for="slide-auto" class="auto-play-pill" title="Auto Slideshow">&#9654; Auto</label>
         </div>
       </div>
 
@@ -1529,8 +1604,8 @@
           </p>
         </div>
         <div class="rp-actions">
-          <a href="https://awwa.org.in/regional-awwa/ccawwa/msg.html" class="btn-maroon">RP's Message &rarr;</a>
-          <a href="https://awwa.org.in/regional-awwa/ccawwa/thrust.html" class="btn-outline">Key Result Areas</a>
+          <a href="https://awwa.org.in/regional-awwa/ccawwa/msg.html" class="btn-maroon" target="_blank" rel="noopener noreferrer">RP's Message &rarr;</a>
+          <a href="https://awwa.org.in/regional-awwa/ccawwa/thrust.html" class="btn-outline" target="_blank" rel="noopener noreferrer">Key Result Areas</a>
         </div>
       </div>
     </section>
@@ -1540,7 +1615,7 @@
       <span><span class="heading-ornament">&#10022;</span>Important Links &amp; Welfare Wings</span>
     </h2>
     <section class="initiatives-grid">
-      <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/coming_soon.pdf" target="_blank" class="initiative-tile">
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/coming_soon.pdf" target="_blank" class="initiative-tile" rel="noopener noreferrer">
         <div class="tile-icon icon-rose">
           <img src="Icons/awwa-activities.png" alt="AWWA Activities">
         </div>
@@ -1548,7 +1623,7 @@
         <p>Welfare programmes, outreach &amp; family initiatives</p>
       </a>
 
-      <a href="https://awwa.org.in/regional-awwa/ccawwa/astc.html" class="initiative-tile">
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/astc.html" class="initiative-tile" target="_blank" rel="noopener noreferrer">
         <div class="tile-icon icon-peach">
           <img src="Icons/astc-activities.png" alt="ASTC Activities">
         </div>
@@ -1556,7 +1631,7 @@
         <p>AWWA Skill Training Centres &amp; vocational courses</p>
       </a>
 
-      <a href="https://awwa.org.in/regional-awwa/ccawwa/asha.html" class="initiative-tile">
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/asha.html" class="initiative-tile" target="_blank" rel="noopener noreferrer">
         <div class="tile-icon icon-sky">
           <img src="Icons/asha-school.png" alt="Asha School">
         </div>
@@ -1564,7 +1639,7 @@
         <p>Care, therapy &amp; education for differently-abled children</p>
       </a>
 
-      <a href="https://awwa.org.in/regional-awwa/ccawwa/zonal.html" class="initiative-tile">
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/zonal.html" class="initiative-tile" target="_blank" rel="noopener noreferrer">
         <div class="tile-icon icon-mint">
           <img src="Icons/zonal-awwa.png" alt="Zonal AWWA">
         </div>
@@ -1573,7 +1648,7 @@
       </a>
 
       <a href="https://awwa.org.in/regional-awwa/ccawwa/photogallery/new%20gallery/photogallery.html"
-        class="initiative-tile">
+        class="initiative-tile" target="_blank" rel="noopener noreferrer">
         <div class="tile-icon icon-lavender">
           <img src="Icons/photo-gallery.png" alt="Photo Gallery">
         </div>
@@ -1581,7 +1656,7 @@
         <p>Highlights &amp; memories from CC AWWA events</p>
       </a>
 
-      <a href="https://awwa.org.in/regional-awwa/ccawwa/Achievers_main.html" class="initiative-tile">
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/Achievers_main.html" class="initiative-tile" target="_blank" rel="noopener noreferrer">
         <div class="tile-icon icon-gold">
           <img src="Icons/achievers.png" alt="Achievers">
         </div>
@@ -1589,7 +1664,7 @@
         <p>Honouring excellence in academics, sports &amp; arts</p>
       </a>
 
-      <a href="https://awwa.org.in/regional-awwa/ccawwa/venture2.html" class="initiative-tile">
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/venture2.html" class="initiative-tile" target="_blank" rel="noopener noreferrer">
         <div class="tile-icon icon-coral">
           <img src="Icons/awwa-ventures.png" alt="AWWA Ventures">
         </div>
@@ -1597,7 +1672,7 @@
         <p>Entrepreneurship &amp; self-help outlets</p>
       </a>
 
-      <a href="https://awwa.org.in/regional-awwa/ccawwa/asthacell.html" class="initiative-tile">
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/asthacell.html" class="initiative-tile" target="_blank" rel="noopener noreferrer">
         <div class="tile-icon icon-blush">
           <img src="Icons/aastha-cell.png" alt="Aastha Cell">
         </div>
@@ -1605,7 +1680,7 @@
         <p>Counselling, wellness &amp; family assistance</p>
       </a>
 
-      <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/milhosp.pdf" target="_blank" class="initiative-tile">
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/milhosp.pdf" target="_blank" class="initiative-tile" rel="noopener noreferrer">
         <div class="tile-icon icon-emerald">
           <img src="Icons/mil-hosp.png" alt="Mil Hosp Helpline">
         </div>
@@ -1613,7 +1688,7 @@
         <p>Medical assistance &amp; patient coordination</p>
       </a>
 
-      <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/helpline.pdf" target="_blank" class="initiative-tile">
+      <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/helpline.pdf" target="_blank" class="initiative-tile" rel="noopener noreferrer">
         <div class="tile-icon icon-indigo">
           <img src="Icons/contact-us.png" alt="Contact Us">
         </div>
@@ -1626,15 +1701,15 @@
     <section class="resources-bar" aria-label="Central AWWA Pan-Army Resources">
       <div class="resources-label">&#10022; Central AWWA Resources</div>
       <div class="resources-pills">
-        <a href="https://awwa.org.in/Content/Grant_Assistence" target="_blank" class="resource-pill">Grants &amp;
+        <a href="https://awwa.org.in/Content/Grant_Assistence" target="_blank" class="resource-pill" rel="noopener noreferrer">Grants &amp;
           Assistance</a>
-        <a href="https://awwa.org.in/MoU" target="_blank" class="resource-pill">MoUs &amp; Facilities</a>
-        <a href="https://awwa.org.in/Jobs" target="_blank" class="resource-pill">Jobs &amp; Opportunities</a>
-        <a href="https://awwa.org.in/Entrepreneur" target="_blank" class="resource-pill">Entrepreneurship</a>
-        <a href="https://awwa.org.in/Downloads" target="_blank" class="resource-pill">Downloads &amp; Forms</a>
-        <a href="https://awwa.org.in/Content/AWWA_Journal" target="_blank" class="resource-pill">AWWA Journal</a>
-        <a href="https://awwa.org.in/AwwaSong" target="_blank" class="resource-pill">AWWA Song</a>
-        <a href="https://awwa.org.in/Donation" target="_blank" class="resource-pill">Donate for a Cause</a>
+        <a href="https://awwa.org.in/MoU" target="_blank" class="resource-pill" rel="noopener noreferrer">MoUs &amp; Facilities</a>
+        <a href="https://awwa.org.in/Jobs" target="_blank" class="resource-pill" rel="noopener noreferrer">Jobs &amp; Opportunities</a>
+        <a href="https://awwa.org.in/Entrepreneur" target="_blank" class="resource-pill" rel="noopener noreferrer">Entrepreneurship</a>
+        <a href="https://awwa.org.in/Downloads" target="_blank" class="resource-pill" rel="noopener noreferrer">Downloads &amp; Forms</a>
+        <a href="https://awwa.org.in/Content/AWWA_Journal" target="_blank" class="resource-pill" rel="noopener noreferrer">AWWA Journal</a>
+        <a href="https://awwa.org.in/AwwaSong" target="_blank" class="resource-pill" rel="noopener noreferrer">AWWA Song</a>
+        <a href="https://awwa.org.in/Donation" target="_blank" class="resource-pill" rel="noopener noreferrer">Donate for a Cause</a>
       </div>
     </section>
 
@@ -1649,7 +1724,7 @@
           <div class="badge-tag badge-new">NEW<br>PDF</div>
           <div class="circular-text">
             <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/REVISION%20OF%20FINANCIAL%20ASSISTANCE%20AMOUNT.pdf"
-              target="_blank">Revision of Financial Assistance Amount</a>
+              target="_blank" rel="noopener noreferrer">Revision of Financial Assistance Amount</a>
             <p>Updated guidelines &amp; revised financial assistance circular.</p>
           </div>
         </div>
@@ -1657,14 +1732,14 @@
           <div class="badge-tag badge-new">NEW<br>PDF</div>
           <div class="circular-text">
             <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/SCHOLARSHIP%20FOR%20ARMY%20PERSONNEL%20AND%20THEIR%20FAMILIES%20BY%20AAKASH%20EDUCATION%20SERVICES%20LTD.pdf"
-              target="_blank">Scholarship for Army Personnel and their Families by AAKASH Education Services Ltd</a>
+              target="_blank" rel="noopener noreferrer">Scholarship for Army Personnel and their Families by AAKASH Education Services Ltd</a>
             <p>Scholarship scheme details for wards &amp; families of Army personnel.</p>
           </div>
         </div>
         <div class="circular-item">
           <div class="badge-tag badge-new">NEW<br>VIDEO</div>
           <div class="circular-text">
-            <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/GARBHSANSKAR.mp4" target="_blank">GARBH
+            <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/GARBHSANSKAR.mp4" target="_blank" rel="noopener noreferrer">GARBH
               SANSKAR (गर्भ संस्कार)</a>
             <p>Health, wellness &amp; maternity awareness video initiative.</p>
           </div>
@@ -1673,7 +1748,7 @@
           <div class="badge-tag badge-new">NEW<br>PDF</div>
           <div class="circular-text">
             <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/Vacancies%20for%20Widows.pdf"
-              target="_blank">Vacancies for Widows' Wards and Dependents in HDFC</a>
+              target="_blank" rel="noopener noreferrer">Vacancies for Widows' Wards and Dependents in HDFC</a>
             <p>Placement opportunity &amp; eligibility details for widows' wards and dependents.</p>
           </div>
         </div>
@@ -1681,50 +1756,45 @@
           <div class="badge-tag badge-new">NEW<br>PDF</div>
           <div class="circular-text">
             <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/whatsnew/CONCESSION%20IN%20FEES%20FOR%20WARDS%20OF%20SERVING%20AND%20RETD%20ARMY%20PERSONNEL%20BY%20LAWRENCE%20SCHOOL,%20LOVEDALE,%20OOTACAMUND,%20THE%20NILGIRIS,%20TAMILNADU.pdf"
-              target="_blank">Concession in Fees for Wards of Serving and Retd Army Personnel</a>
+              target="_blank" rel="noopener noreferrer">Concession in Fees for Wards of Serving and Retd Army Personnel</a>
             <p>Lawrence School, Lovedale, Ootacamund, The Nilgiris, Tamil Nadu.</p>
           </div>
         </div>
       </div>
 
-      <!-- Right: Key Announcements, Events & Helplines -->
+      <!-- Right: Key Announcements, Events & Organisation -->
       <div class="content-panel">
         <h3 class="section-heading">
-          <span><span class="heading-ornament">&#10022;</span>Events, Awards &amp; Helplines</span>
+          <span><span class="heading-ornament">&#10022;</span>Events, Awards &amp; Organisation</span>
         </h3>
         <div class="circular-item">
           <div class="badge-tag">AWARDS<br>2026</div>
           <div class="circular-text">
             <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/Regional%20AWWA%20Award%20of%20Excellenec%20and%20Appriciation%202026.pdf"
-              target="_blank">Regional AWWA Awards of Excellence / Appreciation 2026</a>
+              target="_blank" rel="noopener noreferrer">Regional AWWA Awards of Excellence / Appreciation 2026</a>
             <p>Official notification and guidelines for 2026 citations.</p>
           </div>
         </div>
         <div class="circular-item">
           <div class="badge-tag">EVENTS<br>UPDATES</div>
           <div class="circular-text">
-            <a href="https://awwa.org.in/regional-awwa/ccawwa/Events.html">Central Command AWWA Events &amp;
+            <a href="https://awwa.org.in/regional-awwa/ccawwa/Events.html" target="_blank" rel="noopener noreferrer">Central Command AWWA Events &amp;
               Activities</a>
             <p>Explore scheduled meets, workshops, and welfare events.</p>
           </div>
         </div>
         <div class="circular-item">
-          <div class="badge-tag">ABOUT<br>CC AWWA</div>
+          <div class="badge-tag">KEY<br>KRAs</div>
           <div class="circular-text">
-            <a href="https://awwa.org.in/regional-awwa/ccawwa/team.html">Organisation &amp; Key Result Areas</a>
-            <p>View the Central Command AWWA team structure and thrust areas.</p>
+            <a href="https://awwa.org.in/regional-awwa/ccawwa/thrust.html" target="_blank" rel="noopener noreferrer">Key Result Areas &amp; Thrust Areas</a>
+            <p>Core welfare focus areas and strategic goals of Central Command AWWA.</p>
           </div>
         </div>
-
-        <div class="helpline-box">
-          <strong>Important Helplines (Central Command):</strong>
-          <p>Quick access to medical coordination, family support, and welfare helpline directories.</p>
-          <div class="helpline-links">
-            <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/milhosp.pdf" target="_blank">Mil Hosp Helpline
-              (PDF)</a>
-            <a href="https://awwa.org.in/regional-awwa/ccawwa/doc/helpline.pdf" target="_blank">Contact &amp; Helplines
-              (PDF)</a>
-            <a href="https://awwa.org.in/regional-awwa/ccawwa/asthacell.html">Aastha Cell</a>
+        <div class="circular-item">
+          <div class="badge-tag">ABOUT<br>CC AWWA</div>
+          <div class="circular-text">
+            <a href="https://awwa.org.in/regional-awwa/ccawwa/team.html" target="_blank" rel="noopener noreferrer">Organisation &amp; Executive Team</a>
+            <p>View the Central Command AWWA organisation structure and leadership.</p>
           </div>
         </div>
       </div>
@@ -1734,32 +1804,32 @@
     <h2 class="section-heading">
       <span><span class="heading-ornament">&#10022;</span>Recent Activities Gallery</span>
       <a href="https://awwa.org.in/regional-awwa/ccawwa/photogallery/new%20gallery/photogallery.html"
-        class="view-all-link">View All Photos &rarr;</a>
+        class="view-all-link" target="_blank" rel="noopener noreferrer">View All Photos &rarr;</a>
     </h2>
     <section class="photo-strip">
       <a href="https://awwa.org.in/regional-awwa/ccawwa/photogallery/new%20gallery/photogallery.html"
-        class="photo-card">
+        class="photo-card" target="_blank" rel="noopener noreferrer">
         <div class="photo-frame">
           <img src="Images/show3_1.jpg" alt="AWWA Welfare Complex, Lucknow">
         </div>
         <span>AWWA Welfare Complex, Lucknow</span>
       </a>
       <a href="https://awwa.org.in/regional-awwa/ccawwa/photogallery/new%20gallery/photogallery.html"
-        class="photo-card">
+        class="photo-card" target="_blank" rel="noopener noreferrer">
         <div class="photo-frame">
           <img src="Images/show4_1.jpg" alt="Asha School Visit">
         </div>
         <span>Asha School Interaction &amp; Care</span>
       </a>
       <a href="https://awwa.org.in/regional-awwa/ccawwa/photogallery/new%20gallery/photogallery.html"
-        class="photo-card">
+        class="photo-card" target="_blank" rel="noopener noreferrer">
         <div class="photo-frame">
           <img src="Images/show5_1.jpg" alt="ASTC Handloom &amp; Skill Training">
         </div>
         <span>ASTC Handloom &amp; Skill Training</span>
       </a>
       <a href="https://awwa.org.in/regional-awwa/ccawwa/photogallery/new%20gallery/photogallery.html"
-        class="photo-card">
+        class="photo-card" target="_blank" rel="noopener noreferrer">
         <div class="photo-frame">
           <img src="Images/show7_1.jpg" alt="AWWA Ventures Entrepreneurs Outlet">
         </div>
@@ -1799,27 +1869,27 @@
       <div>
         <h5>Regional AWWA Portals</h5>
         <ul>
-          <li><a href="https://awwa.org.in/" target="_blank">Central AWWA Portal</a></li>
-          <li><a href="https://sc.awwa.org.in/" target="_blank">Southern Command AWWA</a></li>
-          <li><a href="https://awwa.org.in/regional-awwa/ecawwa/index.html" target="_blank">Eastern Command AWWA</a>
+          <li><a href="https://awwa.org.in/" target="_blank" rel="noopener noreferrer">Central AWWA Portal</a></li>
+          <li><a href="https://sc.awwa.org.in/" target="_blank" rel="noopener noreferrer">Southern Command AWWA</a></li>
+          <li><a href="https://awwa.org.in/regional-awwa/ecawwa/index.html" target="_blank" rel="noopener noreferrer">Eastern Command AWWA</a>
           </li>
-          <li><a href="https://awwa.org.in/regional-awwa/wcawwa/index.html" target="_blank">Western Command AWWA</a>
+          <li><a href="https://awwa.org.in/regional-awwa/wcawwa/index.html" target="_blank" rel="noopener noreferrer">Western Command AWWA</a>
           </li>
-          <li><a href="https://awwa.org.in/regional-awwa/ncawwa/index.html" target="_blank">Northern Command AWWA</a>
+          <li><a href="https://awwa.org.in/regional-awwa/ncawwa/index.html" target="_blank" rel="noopener noreferrer">Northern Command AWWA</a>
           </li>
-          <li><a href="https://awwa.org.in/regional-awwa/swcawwa/index.html" target="_blank">South Western Command
+          <li><a href="https://awwa.org.in/regional-awwa/swcawwa/index.html" target="_blank" rel="noopener noreferrer">South Western Command
               AWWA</a></li>
-          <li><a href="https://awwa.org.in/regional-awwa/artracawwa/home.html" target="_blank">ARTRAC AWWA</a></li>
+          <li><a href="https://awwa.org.in/regional-awwa/artracawwa/home.html" target="_blank" rel="noopener noreferrer">ARTRAC AWWA</a></li>
         </ul>
       </div>
       <div>
         <h5>Support &amp; Connect</h5>
         <ul>
-          <li><a href="https://awwa.org.in/regional-awwa/ccawwa/Events.html">Events Updates</a></li>
-          <li><a href="https://awwa.org.in/regional-awwa/ccawwa/asthacell.html">Aastha Cell</a></li>
-          <li><a href="https://awwa.org.in/regional-awwa/ccawwa/doc/milhosp.pdf" target="_blank">Military Hospital
+          <li><a href="https://awwa.org.in/regional-awwa/ccawwa/Events.html" target="_blank" rel="noopener noreferrer">Events Updates</a></li>
+          <li><a href="https://awwa.org.in/regional-awwa/ccawwa/asthacell.html" target="_blank" rel="noopener noreferrer">Aastha Cell</a></li>
+          <li><a href="https://awwa.org.in/regional-awwa/ccawwa/doc/milhosp.pdf" target="_blank" rel="noopener noreferrer">Military Hospital
               Helpline</a></li>
-          <li><a href="https://awwa.org.in/regional-awwa/ccawwa/doc/helpline.pdf" target="_blank">Contact &amp; Helpline
+          <li><a href="https://awwa.org.in/regional-awwa/ccawwa/doc/helpline.pdf" target="_blank" rel="noopener noreferrer">Contact &amp; Helpline
               Directory</a></li>
         </ul>
       </div>
